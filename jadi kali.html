@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Food Menu - McD Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f3f3f3;
+            color: #333;
+        }
+        
+        .header {
+            background-color: #DA291C;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+        }
+        
+        .menu-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .price-tag {
+            background-color: #FFD700;
+            color: #333;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .add-to-cart {
+            background-color: #DA291C;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #c02216;
+        }
+        
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 0.5rem 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <header class="header">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <h1 class="logo">FastFood</h1>
+                <div class="relative">
+                    <button id="cart-btn" class="bg-yellow-500 text-white px-4 py-2 rounded-full flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </button>
+                    <div id="cart-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-md shadow-lg z-50 p-4">
+                        <h3 class="font-bold text-lg mb-2">Your Order</h3>
+                        <div id="cart-items" class="mb-2">
+                            <!-- Cart items will be added here -->
+                        </div>
+                        <div class="font-bold">Total: Rp<span id="cart-total">0</span></div>
+                        <button id="checkout-btn" class="w-full bg-green-600 text-white py-2 rounded mt-2">Order via WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold mb-8 text-center">Our Menu</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Menu Item 1 -->
+            <div class="menu-card bg-white rounded-lg overflow-hidden shadow-md">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/150cc626-6373-48d5-9d20-4bbdd9b12547.png" alt="Smoked beef kebab with fresh vegetables wrapped in flatbread, served on a wooden board" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-bold mb-2">Kebab Smoked Beef</h3>
+                    <p class="text-gray-600 mb-4">Delicious smoked beef wrapped in soft flatbread with fresh vegetables and special sauce.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="price-tag">Rp13.000</span>
+                        <button class="add-to-cart px-4 py-2 rounded-full" onclick="addToCart('Kebab Smoked Beef', 13000)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Menu Item 2 -->
+            <div class="menu-card bg-white rounded-lg overflow-hidden shadow-md">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7f31e0ce-6dd9-4aeb-9ce9-0c506c01965c.png" alt="Grilled meat sandwich with melted cheese, lettuce and tomatoes on toasted bread with side of fries" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-bold mb-2">Sandwich Isi Daging</h3>
+                    <p class="text-gray-600 mb-4">Perfectly grilled meat with melted cheese, fresh lettuce and tomatoes on toasted bread.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="price-tag">Rp10.000</span>
+                        <button class="add-to-cart px-4 py-2 rounded-full" onclick="addToCart('Sandwich Isi Daging', 10000)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let cart = [];
+        
+        // Toggle cart dropdown
+        document.getElementById('cart-btn').addEventListener('click', function() {
+            const dropdown = document.getElementById('cart-dropdown');
+            dropdown.classList.toggle('hidden');
+        });
+        
+        // Add to cart function
+        function addToCart(itemName, price) {
+            // Check if item already in cart
+            const existingItem = cart.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: itemName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            
+            // Show cart dropdown
+            document.getElementById('cart-dropdown').classList.remove('hidden');
+        }
+        
+        // Update cart UI
+        function updateCart() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartCountSpan = document.getElementById('cart-count');
+            const cartTotalSpan = document.getElementById('cart-total');
+            
+            // Clear existing items
+            cartItemsDiv.innerHTML = '';
+            
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <div class="flex justify-between">
+                        <span>${item.name} x${item.quantity}</span>
+                        <span>Rp${itemTotal.toLocaleString()}</span>
+                    </div>
+                `;
+                cartItemsDiv.appendChild(itemDiv);
+            });
+            
+            cartCountSpan.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartTotalSpan.textContent = total.toLocaleString();
+        }
+        
+        // Checkout button
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            // Build WhatsApp message
+            let message = "Halo, saya ingin memesan:\n";
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.quantity}x)\n`;
+            });
+            message += `\nTotal: Rp${cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toLocaleString()}`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/62895386004848?text=${encodedMessage}`, '_blank');
+            
+            cart = [];
+            updateCart();
+        });
+    </script>
+</body>
+</html>
